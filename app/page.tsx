@@ -179,7 +179,12 @@ export default function Home() {
                   <a href="https://voxydocs.com" target="_blank" rel="noopener noreferrer" className="btn-primary text-center">
                     Visit VoxyDocs
                   </a>
-                  <a href="https://www.youtube.com/@iampradeepan" target="_blank" rel="noopener noreferrer" className="btn-secondary text-center">
+                  <a
+                    href="https://www.linkedin.com/posts/pradeepan-nagarasu_voxydocs-healthtech-ukstartup-ugcPost-7454837251911491584-X_2Q/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-secondary text-center"
+                  >
                     Watch My Journey
                   </a>
                 </div>
