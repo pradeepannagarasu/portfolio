@@ -1,89 +1,137 @@
-# Pradeepan Nagarasu - Portfolio Website
+# Pradeepan Nagarasu — Founder Portfolio
 
-Production-ready portfolio website for an ML/LLM-focused engineer, built with Next.js, TypeScript, and Tailwind CSS.
+Personal portfolio website for **Pradeepan Nagarasu**, Founder and CEO of [VoxyDocs](https://voxydocs.com). Live at [pradeepan.dev](https://pradeepan.dev).
+
+The site presents the founder journey, VoxyDocs healthtech platform, milestones, content channels, press recognition, and contact information for investors, care-home pilots, speaking, and media.
+
+## About
+
+**Pradeepan Nagarasu** is a Tamil founder based in London building the emergency medical information layer for UK care homes through VoxyDocs — a live platform giving paramedics and care workers instant access to emergency medical profiles via QR code and NFC sticker. No login. No app. Under 30 seconds.
+
+- **Company:** VoxyDocs (trading name of GEN2Z Ltd, Company No. 16287519)
+- **ICO Registration:** ZC143492
+- **Location:** London, United Kingdom
+- **Contact:** pradeepan@voxydocs.com
+
+## Features
+
+- Founder-focused single-page portfolio with story-led sections
+- VoxyDocs product, compliance, and pilot information
+- Founder journey timeline and milestones
+- Content and social proof (Instagram, YouTube)
+- Press and recognition highlights
+- FAQ section optimised for SEO and AEO (answer engines)
+- JSON-LD schema markup (Person, Organization, WebSite, FAQPage)
+- Scroll animations with Framer Motion
+- Mobile-first responsive design
+- Static export for fast deployment on Cloudflare Pages / Vercel
+
+## Brand Colours
+
+| Colour | Hex       | Usage              |
+|--------|-----------|--------------------|
+| Navy   | `#002387` | Primary brand      |
+| Orange | `#FD7700` | CTAs and accents   |
+| Teal   | `#00D4A8` | Highlights         |
 
 ## Tech Stack
 
-- **Next.js 14** (App Router)
+- **Next.js 14** (App Router, static export)
 - **TypeScript**
 - **Tailwind CSS**
-- **Framer Motion** (minimal animations)
-- **MDX** (for architecture deep dives)
+- **Framer Motion**
 
 ## Getting Started
 
 ### Prerequisites
 
-- Node.js 18+ 
-- npm or yarn
+- Node.js 18+
+- npm
 
-### Installation
+### Install and run
 
-1. Install dependencies:
 ```bash
 npm install
-```
-
-2. Run the development server:
-```bash
 npm run dev
 ```
 
-3. Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open [http://localhost:3000](http://localhost:3000).
+
+### Build for production
+
+```bash
+npm run build
+```
+
+Static output is generated in the `out/` directory (configured via `output: 'export'` in `next.config.mjs`).
 
 ## Project Structure
 
 ```
 ├── app/
-│   ├── architecture/          # Architecture deep dive pages
-│   ├── globals.css            # Global styles
-│   ├── layout.tsx             # Root layout
-│   └── page.tsx               # Home page
+│   ├── architecture/       # Legacy route (redirects to homepage focus)
+│   ├── globals.css         # Global styles and design tokens
+│   ├── layout.tsx          # Root layout, metadata, SEO
+│   └── page.tsx            # Homepage (all sections)
 ├── components/
-│   ├── About.tsx              # About section
-│   ├── AiLlmSystems.tsx       # AI & LLM Systems showcase
-│   ├── Contact.tsx            # Contact form
-│   ├── GithubProof.tsx        # GitHub repositories
-│   ├── Hero.tsx               # Hero section
-│   ├── Navigation.tsx         # Navigation bar
-│   ├── Projects.tsx           # Projects showcase
-│   └── ResumeLinks.tsx        # Resume and links
-└── public/                    # Static assets
+│   ├── Footer.tsx
+│   ├── MotionPrimitives.tsx
+│   └── Navigation.tsx
+├── public/
+│   ├── founder.jpeg        # Founder photo
+│   └── _redirects          # Cloudflare redirects
+├── next.config.mjs
+├── tailwind.config.ts
+└── package.json
 ```
 
-## Deployment on Vercel
+## Site Sections
 
-This project is ready to deploy on Vercel:
+| Section        | ID            | Description                                      |
+|----------------|---------------|--------------------------------------------------|
+| Hero           | —             | Name, tagline, CTAs, key metrics                 |
+| About          | `#about`      | Founder background and origin story              |
+| Founder story  | —             | Care home moment, product decision, journey      |
+| VoxyDocs       | `#voxydocs`   | Product facts, compliance, pilot, tech stack     |
+| Milestones     | `#milestones` | Founder journey timeline                         |
+| Content        | `#content`    | Instagram and YouTube audience                   |
+| Ventures       | `#ventures`   | Webloom Network and memoir                       |
+| Recognition    | `#recognition`| Press, grants, accelerators, clinical endorsement|
+| FAQ            | `#faq`        | SEO/AEO answers                                  |
+| Contact        | `#contact`    | Email, LinkedIn, VoxyDocs                        |
 
-1. Push your code to a GitHub repository
-2. Import the repository in [Vercel](https://vercel.com)
-3. Vercel will automatically detect Next.js and configure build settings
-4. Deploy!
+## Deployment
 
-### Environment Variables
+### Cloudflare Pages
 
-No environment variables required for basic functionality. GitHub API calls for repositories work without authentication (with rate limits).
+1. Connect the GitHub repository in Cloudflare Pages.
+2. Build command: `npm run build`
+3. Build output directory: `out`
+4. Ensure `_redirects` in `public/` is included in the build output.
 
-## Customization
+### Vercel
 
-### Adding Resume
+1. Import the repository at [vercel.com](https://vercel.com).
+2. Vercel auto-detects Next.js; for static export, output directory is `out`.
 
-1. Add your resume PDF to `public/resume.pdf`
-2. The download link will automatically work
+## SEO
 
-### Updating Contact Email
+- **Title:** Pradeepan Nagarasu, Founder and CEO of VoxyDocs
+- **Canonical:** https://pradeepan.dev
+- **Keywords:** Pradeepan Nagarasu, VoxyDocs, healthtech founder London, emergency medical records QR code, care home technology UK, GEN2Z Ltd
+- Schema.org Person, Organization, WebSite, and FAQPage markup included in the homepage
 
-Edit `components/Contact.tsx` and replace `pradeepan@example.com` with your email.
+## Links
 
-### Updating GitHub Username
-
-The GitHub component automatically fetches from `https://github.com/pradeepannagarasu`. To change this, edit `components/GithubProof.tsx`.
-
-## Architecture Deep Dives
-
-The architecture deep dive pages are located in `app/architecture/[slug]/content/`. Each is a React component that can be easily customized or converted to MDX if desired.
+| Platform   | URL                                              |
+|------------|--------------------------------------------------|
+| Website    | https://pradeepan.dev                            |
+| VoxyDocs   | https://voxydocs.com                             |
+| LinkedIn   | https://www.linkedin.com/in/pradeepan-nagarasu   |
+| YouTube    | https://www.youtube.com/@iampradeepan            |
+| Instagram  | https://www.instagram.com/iampradeepan_/         |
+| Webloom    | https://webloom.network                          |
 
 ## License
 
-This portfolio is proprietary. All rights reserved.
-
+© Pradeepan Nagarasu. All rights reserved.

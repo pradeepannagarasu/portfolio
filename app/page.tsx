@@ -4,10 +4,10 @@ import Footer from "@/components/Footer";
 import { FadeIn, ScaleIn } from "@/components/MotionPrimitives";
 
 const metrics = [
-  ["Live", "UK healthtech platform"],
-  ["ZC143492", "ICO registered"],
-  ["95K+", "founder journey audience"],
-  ["30 sec", "emergency profile access"],
+  { value: "Live", label: "UK healthtech platform" },
+  { value: "ZC143492", label: "ICO registered", compact: true },
+  { value: "95K+", label: "founder journey audience" },
+  { value: "30 sec", label: "emergency profile access" },
 ];
 
 const storyChapters = [
@@ -183,11 +183,18 @@ export default function Home() {
                     Watch My Journey
                   </a>
                 </div>
-                <div className="mt-10 grid grid-cols-2 gap-4 2xl:grid-cols-4">
-                  {metrics.map(([value, label], index) => (
-                    <ScaleIn className="stat-card min-w-0" delay={index * 0.06} key={value}>
-                      <p className="whitespace-nowrap text-[clamp(1.15rem,1.8vw,1.5rem)] font-extrabold leading-tight tracking-tight" style={{ color: "var(--orange)" }}>{value}</p>
-                      <p className="mt-1 text-sm" style={{ color: "var(--text-secondary)" }}>{label}</p>
+                <div className="hero-metrics mt-10">
+                  {metrics.map((metric, index) => (
+                    <ScaleIn className="stat-card" delay={index * 0.06} key={metric.value}>
+                      <p
+                        className={metric.compact ? "stat-value stat-value-compact" : "stat-value"}
+                        style={{ color: "var(--orange)" }}
+                      >
+                        {metric.value}
+                      </p>
+                      <p className="mt-1 text-sm leading-snug" style={{ color: "var(--text-secondary)" }}>
+                        {metric.label}
+                      </p>
                     </ScaleIn>
                   ))}
                 </div>
