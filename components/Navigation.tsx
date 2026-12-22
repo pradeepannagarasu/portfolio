@@ -1,73 +1,88 @@
 "use client";
 
-import { motion } from "framer-motion";
 import Link from "next/link";
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
+import { Menu, X } from "lucide-react";
+import { navItems, site } from "@/lib/site";
 
 const Navigation = () => {
+  const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const navItems = [
-    { href: "/#about", label: "About" },
-    { href: "/#voxydocs", label: "VoxyDocs" },
-    { href: "/#milestones", label: "Milestones" },
-    { href: "/#content", label: "Content" },
-    { href: "/#recognition", label: "Recognition" },
-    { href: "/#faq", label: "FAQ" },
-    { href: "/#contact", label: "Contact" },
-  ];
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
 
   return (
-    <motion.nav
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.15 }}
-      className="fixed top-0 left-0 right-0 z-50 transition-all duration-150"
+    <header
+      className="fixed inset-x-0 top-0 z-50"
       style={{
-        backgroundColor: scrolled ? "rgba(255, 255, 255, 0.94)" : "transparent",
-        backdropFilter: scrolled ? "blur(18px)" : "none",
-        borderBottom: scrolled ? "1px solid var(--border-subtle)" : "none",
+        background: scrolled || open ? "rgba(12, 14, 17, 0.94)" : "transparent",
+        borderBottom: scrolled || open ? "1px solid var(--line)" : "none",
+        backdropFilter: scrolled || open ? "blur(16px)" : "none",
       }}
     >
-      <div className="max-w-6xl mx-auto px-6 py-4">
-        <div className="flex items-center justify-between">
-          <Link href="/" className="text-xl font-semibold" style={{ color: 'var(--navy)', fontWeight: 800 }}>
-            Pradeepan Nagarasu
+      <div className="wrap flex items-center justify-between py-4">
+        <Link href="/" className="flex items-center gap-3">
+          <span className="nav-mark" aria-hidden="true">
+            PN
+          </span>
+          <span className="text-sm font-semibold tracking-wide">{site.name}</span>
+        </Link>
+        <nav className="hidden items-center gap-5 xl:flex" aria-label="Primary">
+          {navItems.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="text-sm text-[var(--muted)] transition hover:text-[var(--lime)]"
+            >
+              {item.label}
+            </Link>
+          ))}
+          <Link href="/cv" className="btn btn-ghost py-2">
+            CV
           </Link>
-          <div className="hidden lg:flex space-x-8">
-            {navItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="text-sm font-medium transition-all duration-150"
-                style={{ 
-                  color: "var(--text-secondary)",
-                  fontWeight: 500
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.color = "var(--orange)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.color = "var(--text-secondary)";
-                }}
-              >
-                {item.label}
-              </Link>
-            ))}
-          </div>
-        </div>
+        </nav>
+        <button
+          type="button"
+          className="xl:hidden"
+          aria-expanded={open}
+          aria-controls="mobile-nav"
+          onClick={() => setOpen((value) => !value)}
+        >
+          {open ? <X size={22} /> : <Menu size={22} />}
+          <span className="sr-only">Toggle navigation</span>
+        </button>
       </div>
-    </motion.nav>
+      {open ? (
+        <nav id="mobile-nav" className="wrap flex min-h-[calc(100vh-72px)] flex-col gap-5 pb-8 xl:hidden" aria-label="Mobile">
+          {navItems.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="text-2xl text-[var(--text)]"
+              onClick={() => setOpen(false)}
+            >
+              {item.label}
+            </Link>
+          ))}
+          <Link href="/cv" className="btn btn-primary w-fit" onClick={() => setOpen(false)}>
+            View CV
+          </Link>
+        </nav>
+      ) : null}
+    </header>
   );
 };
 
 export default Navigation;
-

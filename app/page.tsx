@@ -1,150 +1,66 @@
 import Image from "next/image";
+import Link from "next/link";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { FadeIn, ScaleIn } from "@/components/MotionPrimitives";
-
-const metrics = [
-  { value: "Live", label: "UK healthtech platform" },
-  { value: "ZC143492", label: "ICO registered", compact: true },
-  { value: "95K+", label: "founder journey audience" },
-  { value: "30 sec", label: "emergency profile access" },
-];
-
-const storyChapters = [
-  {
-    title: "The moment in the care home",
-    text: "In 2024, while volunteering as a care assistant in Ilford, I watched a colleague search through paper folders for a resident's allergy information during a medical emergency. The GP surgery was closed. The family could not be reached. The information existed, but nobody could get to it quickly.",
-  },
-  {
-    title: "The product decision",
-    text: "That day shaped VoxyDocs. I wanted the emergency profile to be reachable without a login, app download, password reset, or staff member who knew where the folder was. A paramedic should be able to scan a QR code or tap an NFC sticker and see the critical profile in under 30 seconds.",
-  },
-  {
-    title: "The founder journey",
-    text: "I arrived in London in September 2023 with GBP 900. Since then I completed my MSc in Cloud Computing with Distinction, incorporated GEN2Z Ltd, built VoxyDocs live, secured early healthcare validation, and documented the process publicly as Pradeep's Path.",
-  },
-];
-
-const productFacts = [
-  ["Company", "VoxyDocs, trading name of GEN2Z Ltd, Company No. 16287519, incorporated March 2025."],
-  ["Emergency Access", "QR code and NFC sticker access to emergency medical profiles. No login. No app. Under 30 seconds."],
-  ["VoxyNotes", "Voice to notes product built and in pilot phase for care workflows."],
-  ["Compliance", "ICO Registration ZC143492."],
-  ["Clinical endorsement", "Dr Mary Samuel, Registrar in Clinical Oncology, The Royal Marsden Hospital NHS Trust."],
-  ["Pilot", "First pilot with Peaches Healthcare Limited, London, June 2026."],
-  ["Technology", "Next.js, Supabase, PostgreSQL, and Cloudflare."],
-  ["Status", "Live at voxydocs.com."],
-];
-
-const founderJourney = [
-  ["September 2023", "Arrived in London with GBP 900 and began building a life from scratch."],
-  ["2024", "Volunteered at Chosen Care Group Ilford and found the emergency information problem."],
-  ["March 2025", "Incorporated GEN2Z Ltd, the company behind VoxyDocs."],
-  ["2025", "Completed MSc Cloud Computing with Distinction at the University of East London."],
-  ["June 2026", "Started the first pilot with Peaches Healthcare Limited in London."],
-  ["June 2026", "Attended London Tech Week and the NIHR Innovation Catalyst Application Writing Retreat."],
-  ["June 2026", "Passed first stage interview at Antler London accelerator within 24 hours of applying."],
-  ["Now", "Building with volunteer support from Imperial College London and Kings College London while speaking with investors and healthcare partners."],
-];
-
-const recognition = [
-  "NIHR Research Support Service reposted my content on LinkedIn.",
-  "Selected for NIHR Innovation Catalyst retreat as a credible applicant.",
-  "Applying for up to GBP 75,000 grant support.",
-  "Passed Antler London first stage within 24 hours of applying.",
-  "Clinical endorsement from The Royal Marsden NHS Trust.",
-  "Active investor conversations with HiMed VC Shanghai and IIPC London.",
-  "Applied to Entrepreneurs First, Founders Factory, Seedcamp, Techstars, BGV Tech For Good, Founder Institute, MassChallenge, and Alibaba CoCreate Pitch 2026.",
-];
-
-const faq = [
-  {
-    question: "Who is Pradeepan Nagarasu?",
-    answer:
-      "Pradeepan Nagarasu is a Tamil founder based in London and the Founder and CEO of VoxyDocs, a UK healthtech platform for emergency medical information access in care homes.",
-  },
-  {
-    question: "What is VoxyDocs?",
-    answer:
-      "VoxyDocs is a live UK healthtech platform that gives paramedics and care workers instant access to emergency medical profiles through QR code and NFC sticker technology.",
-  },
-  {
-    question: "Why does VoxyDocs matter for care homes?",
-    answer:
-      "Care homes can hold critical information such as allergies, medication, conditions, next of kin, and GP details, but paper records are slow during emergencies. VoxyDocs makes that information reachable quickly when seconds matter.",
-  },
-  {
-    question: "Is VoxyDocs live?",
-    answer:
-      "Yes. VoxyDocs is live at voxydocs.com, ICO registered under ZC143492, clinically endorsed, and in pilot activity with Peaches Healthcare Limited in London.",
-  },
-  {
-    question: "How can investors, care homes, or media contact Pradeepan?",
-    answer:
-      "For investor enquiries, pilot partnerships, speaking opportunities, or media, contact pradeepan@voxydocs.com.",
-  },
-];
+import Ecosystem from "@/components/Ecosystem";
+import ProjectCard from "@/components/ProjectCard";
+import StackExplorer from "@/components/StackExplorer";
+import EngineeringWorkflow from "@/components/EngineeringWorkflow";
+import ContactForm from "@/components/ContactForm";
+import LabExplorer from "@/components/LabExplorer";
+import Workflow from "@/components/Workflow";
+import WritingJournal from "@/components/WritingJournal";
+import { FadeIn } from "@/components/MotionPrimitives";
+import { projects } from "@/lib/projects";
+import {
+  aboutTimeline,
+  certifications,
+  education,
+  experience,
+  itSupport,
+  volunteering,
+  webloomClients,
+} from "@/lib/content";
+import { site } from "@/lib/site";
 
 const schema = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Person",
-      "@id": "https://pradeepan.dev/#person",
-      name: "Pradeepan Nagarasu",
-      jobTitle: "Founder and CEO",
-      url: "https://pradeepan.dev",
-      image: "https://pradeepan.dev/founder.jpeg",
-      description:
-        "London based healthtech founder and CEO of VoxyDocs, building emergency medical information access for UK care homes.",
+      "@id": `${site.url}/#person`,
+      name: site.name,
+      jobTitle: "Software Engineer",
+      url: site.url,
+      image: `${site.url}/founder.jpeg`,
+      email: site.email,
       address: {
         "@type": "PostalAddress",
         addressLocality: "London",
-        addressCountry: "United Kingdom",
+        addressCountry: "GB",
       },
-      worksFor: {
-        "@id": "https://voxydocs.com/#organization",
-      },
+      alumniOf: [
+        { "@type": "CollegeOrUniversity", name: "University of East London" },
+        { "@type": "CollegeOrUniversity", name: "Anna University" },
+      ],
       sameAs: [
-        "https://www.linkedin.com/in/pradeepan-nagarasu",
-        "https://voxydocs.com",
-        "https://www.youtube.com/@iampradeepan",
-        "https://www.instagram.com/iampradeepan_/",
+        site.links.linkedin,
+        site.links.github,
+        site.links.voxydocs,
+        site.links.webloom,
+        site.links.hackernoon,
       ],
     },
     {
-      "@type": "Organization",
-      "@id": "https://voxydocs.com/#organization",
-      name: "VoxyDocs",
-      legalName: "GEN2Z Ltd",
-      url: "https://voxydocs.com",
-      founder: {
-        "@id": "https://pradeepan.dev/#person",
-      },
-      description:
-        "UK healthtech platform giving emergency medical profile access through QR code and NFC sticker technology.",
-    },
-    {
       "@type": "WebSite",
-      name: "Pradeepan Nagarasu",
-      url: "https://pradeepan.dev",
-      about: {
-        "@id": "https://pradeepan.dev/#person",
-      },
-    },
-    {
-      "@type": "FAQPage",
-      mainEntity: faq.map((item) => ({
-        "@type": "Question",
-        name: item.question,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: item.answer,
-        },
-      })),
+      name: site.name,
+      url: site.url,
+      about: { "@id": `${site.url}/#person` },
     },
   ],
 };
+
+const flagship = projects[0];
 
 export default function Home() {
   return (
@@ -154,302 +70,419 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
-      <main className="min-h-screen overflow-hidden">
-        <section className="relative pt-32 pb-20 md:pt-40 md:pb-28">
-          <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top_right,rgba(0,212,168,0.20),transparent_34%),radial-gradient(circle_at_10%_20%,rgba(253,119,0,0.12),transparent_28%),linear-gradient(180deg,#ffffff_0%,#f7f9ff_100%)]" />
-          <div className="hero-orb left-[8%] top-28 h-24 w-24" style={{ backgroundColor: "rgba(0, 212, 168, 0.18)" }} />
-          <div className="hero-orb right-[12%] top-32 h-32 w-32" style={{ backgroundColor: "rgba(253, 119, 0, 0.16)" }} />
-          <div className="hero-orb bottom-20 left-[45%] h-20 w-20" style={{ backgroundColor: "rgba(0, 35, 135, 0.12)" }} />
-          <div className="section-container py-0">
-            <div className="grid items-center gap-12 lg:grid-cols-[1.08fr_0.92fr]">
-              <FadeIn>
-                <span className="eyebrow">Founder and CEO, VoxyDocs</span>
-                <h1 className="heading-1 mt-6">
-                  Pradeepan Nagarasu
-                </h1>
-                <p className="mt-6 max-w-2xl text-2xl font-semibold leading-snug" style={{ color: "var(--navy)" }}>
-                  Building the emergency medical information layer for UK care homes.
-                </p>
-                <p className="body-text mt-6 max-w-2xl text-lg">
-                  I build technology that saves lives in care homes. VoxyDocs gives
-                  paramedics instant access to emergency medical profiles through QR
-                  code and NFC sticker. No login. No app. Under 30 seconds.
-                </p>
-                <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-                  <a href="https://voxydocs.com" target="_blank" rel="noopener noreferrer" className="btn-primary text-center">
-                    Visit VoxyDocs
-                  </a>
-                  <a
-                    href="https://www.linkedin.com/posts/pradeepan-nagarasu_voxydocs-healthtech-ukstartup-ugcPost-7454837251911491584-X_2Q/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-secondary text-center"
-                  >
-                    Watch My Journey
-                  </a>
-                </div>
-                <div className="hero-metrics mt-10">
-                  {metrics.map((metric, index) => (
-                    <ScaleIn className="stat-card" delay={index * 0.06} key={metric.value}>
-                      <p
-                        className={metric.compact ? "stat-value stat-value-compact" : "stat-value"}
-                        style={{ color: "var(--orange)" }}
-                      >
-                        {metric.value}
-                      </p>
-                      <p className="mt-1 text-sm leading-snug" style={{ color: "var(--text-secondary)" }}>
-                        {metric.label}
-                      </p>
-                    </ScaleIn>
-                  ))}
-                </div>
-              </FadeIn>
-              <ScaleIn className="relative" delay={0.12}>
-                <div className="absolute -inset-4 rounded-[2rem]" style={{ background: "linear-gradient(135deg, rgba(253,119,0,0.2), rgba(0,212,168,0.24))" }} />
-                <div className="relative overflow-hidden rounded-[2rem] border bg-white shadow-2xl" style={{ borderColor: "var(--border-subtle)" }}>
-                  <Image
-                    src="/founder.jpeg"
-                    alt="Pradeepan Nagarasu, Founder and CEO of VoxyDocs"
-                    width={900}
-                    height={1100}
-                    priority
-                    className="h-auto w-full object-cover"
-                  />
-                </div>
-                <div className="absolute -bottom-6 left-6 right-6 rounded-3xl border bg-white/90 p-5 shadow-xl backdrop-blur" style={{ borderColor: "var(--border-subtle)" }}>
-                  <p className="text-sm font-bold" style={{ color: "var(--navy)" }}>London, United Kingdom</p>
-                  <p className="mt-1 text-sm" style={{ color: "var(--text-secondary)" }}>
-                    Founder journey from Orathanadu, Tamil Nadu to UK healthtech.
-                  </p>
-                </div>
-              </ScaleIn>
-            </div>
-          </div>
-        </section>
-
-        <section id="about" className="section-container">
-          <div className="grid gap-10 lg:grid-cols-[0.75fr_1.25fr]">
+      <main id="content">
+        <section className="relative overflow-hidden pt-28 pb-16 md:pt-36">
+          <div className="wrap relative grid items-center gap-12 lg:grid-cols-[1.2fr_0.8fr]">
             <FadeIn>
-              <span className="eyebrow">About</span>
-              <h2 className="heading-2 mt-5">A founder building from lived experience</h2>
-              <p className="body-text">
-                The work is personal: healthcare information, immigrant ambition,
-                and a product built from a real emergency workflow.
+              <p className="kicker">{site.role}</p>
+              <h1 className="display mt-5 max-w-3xl text-5xl sm:text-6xl lg:text-7xl">
+                Software that has to work after the demo.
+              </h1>
+              <p className="lede mt-6 max-w-2xl text-lg">
+                I design and build product interfaces, applied AI workflows, automation and cloud
+                deployments. The same care goes into supporting the people who use those systems on
+                Windows, Linux and iOS.
               </p>
-            </FadeIn>
-            <FadeIn className="card body-text space-y-5" delay={0.08}>
-              <p>
-                I am a Tamil founder based in London. I hold an MSc in Cloud Computing
-                with Distinction from the University of East London.
-              </p>
-              <p>
-                I arrived in London in September 2023 and spent three months
-                volunteering as a care assistant at a London care home in Ilford in
-                2024. I watched a colleague search a paper folder for a resident&apos;s
-                allergy information during a medical emergency while the GP surgery was
-                closed and the family was unreachable.
-              </p>
-              <p>
-                The information existed. Nobody could get to it in time. I built
-                VoxyDocs to make sure that never happens again.
-              </p>
-              <p>
-                I am also writing a memoir titled <strong style={{ color: "var(--navy)" }}>The Man Who Knocked Every Door</strong> documenting this journey.
-              </p>
-            </FadeIn>
-          </div>
-        </section>
-
-        <section className="section-container">
-          <FadeIn>
-            <span className="eyebrow">Founder story</span>
-            <h2 className="heading-2 mt-5">The story behind VoxyDocs</h2>
-          </FadeIn>
-          <div className="mt-10 grid gap-6 lg:grid-cols-3">
-            {storyChapters.map((chapter, index) => (
-              <FadeIn className="card" delay={index * 0.08} key={chapter.title}>
-                <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl text-lg font-extrabold text-white" style={{ backgroundColor: index === 1 ? "var(--orange)" : "var(--navy)" }}>
-                  {index + 1}
-                </div>
-                <h3 className="heading-3">{chapter.title}</h3>
-                <p className="body-text">{chapter.text}</p>
-              </FadeIn>
-            ))}
-          </div>
-        </section>
-
-        <section id="voxydocs" className="section-container dark-panel">
-          <div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <FadeIn>
-              <span className="eyebrow">VoxyDocs</span>
-              <h2 className="heading-2 mt-5">Emergency access, built for real care home pressure</h2>
-              <p className="body-text max-w-3xl">
-                VoxyDocs is a live UK healthtech platform giving paramedics and care
-                workers instant access to emergency medical profiles via QR code and
-                NFC sticker, even if the patient is unconscious.
-              </p>
-            </FadeIn>
-            <a href="https://voxydocs.com" target="_blank" rel="noopener noreferrer" className="btn-primary whitespace-nowrap text-center">
-              voxydocs.com
-            </a>
-          </div>
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {productFacts.map(([title, text], index) => (
-              <FadeIn className="card" delay={index * 0.04} key={title}>
-                <h3 className="heading-3">{title}</h3>
-                <p className="body-text">{text}</p>
-              </FadeIn>
-            ))}
-          </div>
-        </section>
-
-        <section id="milestones" className="section-container">
-          <FadeIn>
-            <span className="eyebrow">Founder journey</span>
-            <h2 className="heading-2 mt-5">From London arrival to live healthtech pilot</h2>
-          </FadeIn>
-          <div className="mt-10 grid gap-6 lg:grid-cols-2">
-            {founderJourney.map(([date, milestone], index) => (
-              <FadeIn className="story-line flex gap-5" delay={index * 0.05} key={`${date}-${milestone}`}>
-                <div className="z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-extrabold text-white" style={{ backgroundColor: index % 2 === 0 ? "var(--orange)" : "var(--navy)" }}>
-                  {String(index + 1).padStart(2, "0")}
-                </div>
-                <div className="card flex-1">
-                  <p className="mb-2 text-sm font-extrabold uppercase tracking-[0.18em]" style={{ color: "var(--orange)" }}>{date}</p>
-                  <p className="body-text">{milestone}</p>
-                </div>
-              </FadeIn>
-            ))}
-          </div>
-        </section>
-
-        <section id="content" className="section-container" style={{ backgroundColor: "var(--bg-tertiary)" }}>
-          <div className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr]">
-            <FadeIn>
-              <span className="eyebrow">Content and social</span>
-              <h2 className="heading-2 mt-5">Documenting the founder journey in public</h2>
-              <p className="body-text">
-                I document my founder journey daily across Instagram and YouTube under
-                Pradeep&apos;s Path. Content covers building VoxyDocs in real time,
-                startup life in London, and the honest reality of being a solo
-                immigrant founder.
-              </p>
-              <p className="body-text mt-5">
-                The content is not a highlight reel. It shows applications,
-                rejections, grant writing, investor conversations, product demos,
-                care-home context, and the discipline of building when nobody is
-                watching.
-              </p>
-            </FadeIn>
-            <div className="grid gap-4 sm:grid-cols-3">
-              <ScaleIn className="card">
-                <p className="text-4xl font-extrabold" style={{ color: "var(--navy)" }}>50K+</p>
-                <p className="body-text mt-2">Instagram followers</p>
-              </ScaleIn>
-              <ScaleIn className="card" delay={0.08}>
-                <p className="text-4xl font-extrabold" style={{ color: "var(--navy)" }}>45K</p>
-                <p className="body-text mt-2">YouTube subscribers</p>
-              </ScaleIn>
-              <ScaleIn className="card" delay={0.16}>
-                <p className="text-4xl font-extrabold" style={{ color: "var(--navy)" }}>197K</p>
-                <p className="body-text mt-2">best video views</p>
-              </ScaleIn>
-            </div>
-          </div>
-          <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-            <a href="https://www.instagram.com/iampradeepan_/" target="_blank" rel="noopener noreferrer" className="btn-primary text-center">
-              Follow on Instagram
-            </a>
-            <a href="https://www.youtube.com/@iampradeepan" target="_blank" rel="noopener noreferrer" className="btn-secondary text-center">
-              Watch Pradeepan&apos;s Journey
-            </a>
-          </div>
-        </section>
-
-        <section id="ventures" className="section-container">
-          <div className="grid gap-6 md:grid-cols-2">
-            <FadeIn className="card">
-              <span className="eyebrow">Other venture</span>
-              <h2 className="heading-2 mt-5">Webloom Network</h2>
-              <p className="body-text">
-                Digital agency providing web development services to UK businesses.
-                Founded in 2023 and live at{" "}
-                <a className="link" href="https://webloom.network" target="_blank" rel="noopener noreferrer">
-                  webloom.network
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <a href="#work" className="btn btn-primary">
+                  View selected work
                 </a>
-                .
+                <Link href="/cv" className="btn btn-ghost">
+                  Curriculum vitae
+                </Link>
+                <a href="#contact" className="btn btn-ghost">
+                  Contact
+                </a>
+              </div>
+              <dl className="mt-10 grid max-w-xl grid-cols-2 gap-6 border-t border-[var(--line)] pt-6 sm:grid-cols-3">
+                <div>
+                  <dt className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">Based in</dt>
+                  <dd className="mt-1 text-sm">{site.location}</dd>
+                </div>
+                <div>
+                  <dt className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">Study</dt>
+                  <dd className="mt-1 text-sm">MSc Cloud Computing, Distinction</dd>
+                </div>
+                <div>
+                  <dt className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">Product</dt>
+                  <dd className="mt-1 text-sm">Founder, VoxyDocs</dd>
+                </div>
+              </dl>
+            </FadeIn>
+            <FadeIn delay={0.08}>
+              <div className="portrait-frame">
+                <Image
+                  src="/founder.jpeg"
+                  alt="Portrait of Pradeepan Nagarasu"
+                  width={1254}
+                  height={1254}
+                  priority
+                  className="h-auto w-full object-cover"
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0c0e11] to-transparent p-5">
+                  <p className="text-sm font-semibold">{site.name}</p>
+                  <p className="text-xs text-[var(--muted)]">{site.location}</p>
+                </div>
+              </div>
+            </FadeIn>
+          </div>
+          <div className="wrap relative mt-12">
+            <Ecosystem />
+          </div>
+        </section>
+
+        <section id="about" className="section">
+          <div className="wrap grid gap-12 lg:grid-cols-[0.85fr_1.15fr]">
+            <FadeIn>
+              <p className="kicker">About</p>
+              <h2 className="display mt-4 text-4xl sm:text-5xl">From computer science to products people rely on.</h2>
+              <div className="mt-6 space-y-5 lede">
+                <p>
+                  I studied Computer Science and Engineering, then Cloud Computing at the University of
+                  East London, graduating with Distinction. The useful part of that path was learning how
+                  to take a system from an idea to something that can be deployed, supported and improved.
+                </p>
+                <p>
+                  I now build software products, AI-assisted workflows and client websites. VoxyDocs is
+                  the clearest example: a live product shaped by a real care-setting access problem, then
+                  engineered around QR and NFC access, reviewable AI extraction and auditable sharing.
+                </p>
+                <p>
+                  Alongside that product work, I provide practical IT support and keep systems usable for
+                  the people who depend on them.
+                </p>
+              </div>
+            </FadeIn>
+            <FadeIn delay={0.06}>
+              <ol className="relative space-y-6 pl-8">
+                <span className="timeline-line" aria-hidden="true" />
+                {aboutTimeline.map((item) => (
+                  <li key={item.title} className="relative">
+                    <span className="absolute -left-[1.55rem] top-1.5 h-3 w-3 rounded-full bg-[var(--lime)]" />
+                    <p className="font-mono text-xs text-[var(--lime)]">{item.period}</p>
+                    <h3 className="mt-1 text-xl font-semibold">{item.title}</h3>
+                    <p className="mt-2 text-sm leading-6 text-[var(--muted)]">{item.text}</p>
+                  </li>
+                ))}
+              </ol>
+            </FadeIn>
+          </div>
+        </section>
+
+        <section id="stack" className="section bg-[var(--bg-elevated)]">
+          <div className="wrap">
+            <FadeIn>
+              <p className="kicker">Technical expertise</p>
+              <h2 className="display mt-4 text-4xl sm:text-5xl">The stack behind the work.</h2>
+              <p className="lede mt-4 max-w-2xl">
+                Grouped by engineering and support discipline. Terraform remains a current learning
+                area. AWS appears here as Academy training.
               </p>
             </FadeIn>
-            <FadeIn id="memoir" className="card" delay={0.08}>
-              <span className="eyebrow">Memoir</span>
-              <h2 className="heading-2 mt-5">The Man Who Knocked Every Door</h2>
-              <p className="body-text">
-                I am writing a personal memoir documenting the journey from
-                Orathanadu, Tamil Nadu to building a healthtech company in London.
-                Coming soon.
-              </p>
-            </FadeIn>
-          </div>
-        </section>
-
-        <section id="recognition" className="section-container" style={{ backgroundColor: "var(--bg-secondary)" }}>
-          <FadeIn>
-            <span className="eyebrow">Press and recognition</span>
-            <h2 className="heading-2 mt-5">Recognition from healthcare, startup, and research networks</h2>
-          </FadeIn>
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {recognition.map((item, index) => (
-              <FadeIn className="card" delay={index * 0.05} key={item}>
-                <p className="body-text">{item}</p>
-              </FadeIn>
-            ))}
-          </div>
-        </section>
-
-        <section id="faq" className="section-container">
-          <FadeIn>
-            <span className="eyebrow">Answers for search and AI</span>
-            <h2 className="heading-2 mt-5">Founder and VoxyDocs FAQ</h2>
-            <p className="body-text max-w-3xl">
-              Direct answers for investors, care-home operators, journalists, and
-              search engines looking for clear information about Pradeepan
-              Nagarasu and VoxyDocs.
-            </p>
-          </FadeIn>
-          <div className="mt-10 grid gap-5">
-            {faq.map((item, index) => (
-              <FadeIn className="card" delay={index * 0.04} key={item.question}>
-                <h3 className="heading-3">{item.question}</h3>
-                <p className="body-text">{item.answer}</p>
-              </FadeIn>
-            ))}
-          </div>
-        </section>
-
-        <section id="contact" className="section-container">
-          <FadeIn className="card dark-panel">
-            <span className="eyebrow">Contact</span>
-            <h2 className="heading-2 mt-5">Investor enquiries, pilots, speaking, and media</h2>
-            <p className="body-text max-w-3xl">
-              For investor enquiries, pilot partnerships, speaking opportunities, or
-              media, contact me directly at{" "}
-              <a className="link font-semibold" href="mailto:pradeepan@voxydocs.com">
-                pradeepan@voxydocs.com
-              </a>
-              .
-            </p>
-            <div className="mt-8 grid gap-4 md:grid-cols-3">
-              <a className="stat-card link no-underline" href="mailto:pradeepan@voxydocs.com">
-                pradeepan@voxydocs.com
-              </a>
-              <a className="stat-card link no-underline" href="https://www.linkedin.com/in/pradeepan-nagarasu" target="_blank" rel="noopener noreferrer">
-                LinkedIn
-              </a>
-              <a className="stat-card link no-underline" href="https://voxydocs.com" target="_blank" rel="noopener noreferrer">
-                VoxyDocs
-              </a>
+            <div className="mt-10">
+              <StackExplorer />
             </div>
-          </FadeIn>
+          </div>
+        </section>
+
+        <section id="support" className="section">
+          <div className="wrap">
+            <FadeIn>
+              <p className="kicker">IT support</p>
+              <h2 className="display mt-4 max-w-3xl text-4xl sm:text-5xl">{itSupport.title}</h2>
+              <p className="lede mt-5 max-w-2xl">{itSupport.intro}</p>
+            </FadeIn>
+            <div className="mt-10 grid gap-5 md:grid-cols-3">
+              {itSupport.environments.map((item, index) => (
+                <FadeIn key={item.name} delay={index * 0.05}>
+                  <article className="os-card">
+                    <p className="font-mono text-xs tracking-[0.18em] text-[var(--lime)]">
+                      {String(index + 1).padStart(2, "0")}
+                    </p>
+                    <h3 className="mt-4 text-2xl font-semibold">{item.name}</h3>
+                    <p className="lede mt-3 text-sm">{item.detail}</p>
+                  </article>
+                </FadeIn>
+              ))}
+            </div>
+            <FadeIn className="mt-8">
+              <ul className="grid gap-3 md:grid-cols-2">
+                {itSupport.practices.map((practice) => (
+                  <li key={practice} className="panel px-5 py-4 text-sm text-[var(--muted)]">
+                    {practice}
+                  </li>
+                ))}
+              </ul>
+            </FadeIn>
+          </div>
+        </section>
+
+        <section id="work" className="section bg-[var(--bg-elevated)]">
+          <div className="wrap">
+            <FadeIn>
+              <p className="kicker">Featured work</p>
+              <h2 className="display mt-4 text-4xl sm:text-5xl">Products, workflows and delivery.</h2>
+            </FadeIn>
+
+            <FadeIn className="mt-10">
+              <article className="panel overflow-hidden">
+                <div className="grid lg:grid-cols-[1.05fr_0.95fr]">
+                  <div className="p-6 sm:p-8">
+                    <p className="kicker">Flagship product</p>
+                    <div className="mt-4 flex flex-wrap items-center gap-3">
+                      <h3 className="display text-4xl sm:text-5xl">{flagship.title}</h3>
+                      <span className="status">{flagship.status}</span>
+                    </div>
+                    <p className="mt-3 text-sm text-[var(--muted)]">{flagship.role}</p>
+                    <p className="lede mt-5">{flagship.summary}</p>
+                    <div className="mt-6">
+                      <Workflow steps={flagship.workflow} />
+                    </div>
+                    <div className="mt-8 flex flex-wrap gap-3">
+                      <Link href="/work/voxydocs" className="btn btn-primary">
+                        Read the VoxyDocs case study
+                      </Link>
+                      <a href={site.links.voxydocs} className="btn btn-ghost" target="_blank" rel="noopener noreferrer">
+                        Visit voxydocs.com
+                      </a>
+                    </div>
+                  </div>
+                  {flagship.image ? (
+                    <div className="border-t border-[var(--line)] lg:border-l lg:border-t-0">
+                      <Image
+                        src={flagship.image}
+                        alt={flagship.imageAlt || flagship.title}
+                        width={835}
+                        height={702}
+                        className="h-full w-full object-cover object-left-top"
+                      />
+                    </div>
+                  ) : null}
+                </div>
+              </article>
+            </FadeIn>
+
+            <div className="mt-5 grid gap-5 md:grid-cols-2">
+              {projects.slice(1).map((project) => (
+                <FadeIn key={project.slug}>
+                  <ProjectCard project={project} />
+                </FadeIn>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="lab" className="section">
+          <div className="wrap">
+            <FadeIn>
+              <p className="kicker">AI and automation</p>
+              <h2 className="display mt-4 text-4xl sm:text-5xl">Where automation stops and review begins.</h2>
+              <p className="lede mt-4 max-w-2xl">
+                Each workflow shows the input, the automated step, the human check and the output.
+              </p>
+            </FadeIn>
+            <div className="mt-10">
+              <LabExplorer />
+            </div>
+          </div>
+        </section>
+
+        <section id="experience" className="section bg-[var(--bg-elevated)]">
+          <div className="wrap">
+            <FadeIn>
+              <p className="kicker">Experience</p>
+              <h2 className="display mt-4 text-4xl sm:text-5xl">Engineering and product roles.</h2>
+            </FadeIn>
+            <ol className="relative mt-10 space-y-5 pl-8">
+              <span className="timeline-line" aria-hidden="true" />
+              {experience.map((item) => (
+                <li key={item.org} className="panel relative p-6">
+                  <span className="absolute -left-[1.55rem] top-7 h-3 w-3 rounded-full bg-[var(--lime)]" />
+                  <p className="font-mono text-xs text-[var(--lime)]">{item.period}</p>
+                  <h3 className="mt-2 text-2xl font-semibold">{item.title}</h3>
+                  <p className="text-[var(--muted)]">{item.org}</p>
+                  <ul className="mt-4 space-y-2 text-sm text-[var(--muted)]">
+                    {item.points.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section id="volunteering" className="section">
+          <div className="wrap">
+            <FadeIn>
+              <p className="kicker">Volunteering</p>
+              <h2 className="display mt-4 text-4xl sm:text-5xl">Support work that informed the products.</h2>
+            </FadeIn>
+            <div className="mt-10 grid gap-5 md:grid-cols-2">
+              {volunteering.map((item) => (
+                <article key={item.org} className="panel p-6">
+                  <p className="font-mono text-xs text-[var(--lime)]">{item.period}</p>
+                  <h3 className="mt-2 text-2xl font-semibold">{item.role}</h3>
+                  <p className="text-[var(--muted)]">{item.org}</p>
+                  <p className="lede mt-4">{item.activity}</p>
+                  <p className="mt-3 text-sm text-[var(--muted)]">{item.skills}</p>
+                  <p className="mt-2 text-sm text-[var(--muted)]">{item.contribution}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="education" className="section bg-[var(--bg-elevated)]">
+          <div className="wrap grid gap-10 lg:grid-cols-2">
+            <div>
+              <p className="kicker">Education</p>
+              <h2 className="display mt-4 text-4xl">Academic foundation.</h2>
+              <div className="mt-8 space-y-4">
+                {education.map((item) => (
+                  <article key={item.title} className="panel p-5">
+                    <h3 className="text-xl font-semibold">{item.title}</h3>
+                    <p className="text-[var(--muted)]">{item.place}</p>
+                    <p className="mt-2 text-sm text-[var(--lime)]">
+                      {[item.result, item.period].filter(Boolean).join(" · ")}
+                    </p>
+                    {item.detail ? <p className="mt-3 text-sm text-[var(--muted)]">{item.detail}</p> : null}
+                  </article>
+                ))}
+              </div>
+            </div>
+            <div>
+              <p className="kicker">Certifications</p>
+              <h2 className="display mt-4 text-4xl">Formal training.</h2>
+              <div className="mt-8 space-y-4">
+                {certifications.map((item) => (
+                  <article key={item.name} className="panel p-5">
+                    <h3 className="font-semibold">{item.name}</h3>
+                    <p className="mt-1 text-sm text-[var(--muted)]">
+                      {item.issuer} · {item.date}
+                    </p>
+                    {"href" in item && item.href ? (
+                      <a
+                        className="mt-3 inline-block text-sm text-[var(--lime)]"
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        View credential
+                      </a>
+                    ) : null}
+                  </article>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="process" className="section">
+          <div className="wrap">
+            <FadeIn>
+              <p className="kicker">Engineering workflow</p>
+              <h2 className="display mt-4 text-4xl sm:text-5xl">How a problem becomes a deployed system.</h2>
+            </FadeIn>
+            <div className="mt-10">
+              <EngineeringWorkflow />
+            </div>
+          </div>
+        </section>
+
+        <section className="section bg-[var(--bg-elevated)]">
+          <div className="wrap">
+            <p className="kicker">Client delivery</p>
+            <h2 className="display mt-4 text-4xl">Selected live websites.</h2>
+            <p className="lede mt-4 max-w-2xl">
+              Public client work delivered through Webloom Network.
+            </p>
+            <div className="mt-8 grid gap-4 sm:grid-cols-2">
+              {webloomClients.map((client) => (
+                <a
+                  key={client.href}
+                  href={client.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="panel p-5 transition hover:border-[var(--lime)]"
+                >
+                  <h3 className="text-xl font-semibold">{client.name}</h3>
+                  <p className="mt-2 text-sm text-[var(--muted)]">{client.note}</p>
+                </a>
+              ))}
+            </div>
+            <div className="shot mt-6">
+              <Image
+                src="/work/kooke.png"
+                alt="Kooké café website homepage"
+                width={1440}
+                height={900}
+                className="h-auto w-full object-cover"
+              />
+            </div>
+          </div>
+        </section>
+
+        <section id="writing" className="section">
+          <div className="wrap">
+            <WritingJournal showPageLink />
+          </div>
+        </section>
+
+        <section id="contact" className="section bg-[var(--bg-elevated)]">
+          <div className="wrap grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+            <div>
+              <p className="kicker">Contact</p>
+              <h2 className="display mt-4 text-4xl sm:text-5xl">Start a conversation.</h2>
+              <p className="lede mt-5 max-w-md">
+                Open to software engineering, applied AI, product delivery and IT support conversations.
+              </p>
+              <div className="mt-8 space-y-3 text-[var(--muted)]">
+                <p>
+                  Email:{" "}
+                  <a className="text-[var(--lime)]" href={`mailto:${site.email}`}>
+                    {site.email}
+                  </a>
+                </p>
+                <p>
+                  LinkedIn:{" "}
+                  <a className="text-[var(--lime)]" href={site.links.linkedin} target="_blank" rel="noopener noreferrer">
+                    linkedin.com/in/pradeepan-nagarasu
+                  </a>
+                </p>
+                <p>
+                  GitHub:{" "}
+                  <a className="text-[var(--lime)]" href={site.links.github} target="_blank" rel="noopener noreferrer">
+                    github.com/pradeepannagarasu
+                  </a>
+                </p>
+                <p>
+                  HackerNoon:{" "}
+                  <a className="text-[var(--lime)]" href={site.links.hackernoon} target="_blank" rel="noopener noreferrer">
+                    hackernoon.com/u/pradeepan
+                  </a>
+                </p>
+                <p>
+                  VoxyDocs:{" "}
+                  <a className="text-[var(--lime)]" href={site.links.voxydocs} target="_blank" rel="noopener noreferrer">
+                    voxydocs.com
+                  </a>
+                </p>
+                <p>
+                  Webloom:{" "}
+                  <a className="text-[var(--lime)]" href={site.links.webloom} target="_blank" rel="noopener noreferrer">
+                    webloom.network
+                  </a>
+                </p>
+                <p>
+                  <Link className="text-[var(--lime)]" href="/cv">
+                    View or print CV
+                  </Link>
+                </p>
+              </div>
+            </div>
+            <ContactForm />
+          </div>
         </section>
       </main>
       <Footer />

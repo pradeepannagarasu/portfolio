@@ -1,27 +1,24 @@
+import Link from "next/link";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 
-const ArchitectureLinks = () => {
+export default function ArchitecturePage() {
   return (
-    <main className="min-h-screen">
+    <>
       <Navigation />
-      <div className="pt-20">
-        <section className="section-container">
-          <span className="eyebrow">Pradeepan Nagarasu</span>
-          <h1 className="heading-1 mb-6 mt-6">Founder Portfolio</h1>
-          <p className="body-text mb-8 max-w-3xl">
-            This site now focuses on Pradeepan Nagarasu as Founder and CEO of
-            VoxyDocs, building the emergency medical information layer for UK
-            care homes.
+      <main id="content" className="min-h-screen pt-28">
+        <div className="wrap section">
+          <p className="kicker">Moved</p>
+          <h1 className="display mt-4 text-5xl">Writing</h1>
+          <p className="lede mt-4 max-w-2xl">
+            Engineering notes, technical explorations and lessons from building real-world software.
           </p>
-          <a href="/" className="btn-primary inline-flex">
-            Return to Homepage
-          </a>
-        </section>
-      </div>
+          <Link href="/writing" className="btn btn-primary mt-8 inline-flex">
+            Open writing
+          </Link>
+        </div>
+      </main>
       <Footer />
-    </main>
+    </>
   );
-};
-
-export default ArchitectureLinks;
+}

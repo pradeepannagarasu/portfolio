@@ -1,49 +1,35 @@
+import Link from "next/link";
+import { ExternalLink } from "lucide-react";
+import { site } from "@/lib/site";
+
 const Footer = () => {
   return (
-    <footer style={{ borderTop: "1px solid var(--border-subtle)", backgroundColor: "var(--bg-secondary)" }}>
-      <div className="section-container py-8">
-        <div className="flex flex-col md:flex-row justify-between items-center">
-          <p className="text-sm" style={{ color: "var(--text-secondary)" }}>
-            © {new Date().getFullYear()} Pradeepan Nagarasu. Founder and CEO, VoxyDocs.
+    <footer className="border-t border-[var(--line)] py-10">
+      <div className="wrap flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p className="text-sm font-semibold">{site.name}</p>
+          <p className="mt-1 max-w-md text-sm text-[var(--muted)]">
+            Software engineering, applied AI, cloud delivery and hands-on IT support.
           </p>
-          <div className="flex flex-wrap gap-4 mt-4 md:mt-0">
-            <a
-              href="https://voxydocs.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm transition-all duration-150 hover:text-orange-600"
-              style={{ color: "var(--text-secondary)" }}
-            >
-              VoxyDocs
-            </a>
-            <a
-              href="https://www.linkedin.com/in/pradeepan-nagarasu"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm transition-all duration-150 hover:text-orange-600"
-              style={{ color: "var(--text-secondary)" }}
-            >
-              LinkedIn
-            </a>
-            <a
-              href="https://www.youtube.com/@iampradeepan"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm transition-all duration-150 hover:text-orange-600"
-              style={{ color: "var(--text-secondary)" }}
-            >
-              YouTube
-            </a>
-            <a
-              href="https://www.instagram.com/iampradeepan_/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm transition-all duration-150 hover:text-orange-600"
-              style={{ color: "var(--text-secondary)" }}
-            >
-              Instagram
-            </a>
-          </div>
+        </div>
+        <div className="flex flex-wrap gap-4 text-sm text-[var(--muted)]">
+          <a href={site.links.github} target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>
+          <a href={site.links.linkedin} target="_blank" rel="noopener noreferrer">
+            LinkedIn
+          </a>
+          <a
+            href={site.links.hackernoon}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1"
+          >
+            HackerNoon
+            <ExternalLink size={13} aria-hidden="true" />
+          </a>
+          <Link href="/writing">Writing</Link>
+          <Link href="/cv">CV</Link>
         </div>
       </div>
     </footer>
@@ -51,4 +37,3 @@ const Footer = () => {
 };
 
 export default Footer;
-
