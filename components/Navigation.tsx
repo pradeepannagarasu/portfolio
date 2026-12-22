@@ -1,13 +1,16 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { navItems, site } from "@/lib/site";
 
 const Navigation = () => {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const solid = scrolled || open || pathname.startsWith("/cv");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -27,9 +30,9 @@ const Navigation = () => {
     <header
       className="fixed inset-x-0 top-0 z-50"
       style={{
-        background: scrolled || open ? "rgba(12, 14, 17, 0.94)" : "transparent",
-        borderBottom: scrolled || open ? "1px solid var(--line)" : "none",
-        backdropFilter: scrolled || open ? "blur(16px)" : "none",
+        background: solid ? "rgba(12, 14, 17, 0.94)" : "transparent",
+        borderBottom: solid ? "1px solid var(--line)" : "none",
+        backdropFilter: solid ? "blur(16px)" : "none",
       }}
     >
       <div className="wrap flex items-center justify-between py-4">

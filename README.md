@@ -14,8 +14,8 @@ Personal portfolio for **Pradeepan Nagarasu**, a London-based software engineer 
 
 - `/` — homepage with public coverage, work, about, IT support, stack, lab, experience, volunteering, education and contact
 - `/work/[slug]/` — case studies for VoxyDocs, VoxyNotes, ReliefRelay, Webloom, YouTube workflows and blog publishing
-- `/cv/` — public professional CV with a downloadable PDF and print option
-- `/Pradeepan-Nagarasu-CV.pdf` — downloadable CV
+- `/cv/` — technical CV laid out as a two-page document
+- `/Pradeepan-Nagarasu-CV.pdf` — downloadable technical CV
 - `/writing/` — upcoming engineering notes
 - `/architecture/` — retained route that points to writing
 
@@ -27,7 +27,7 @@ Personal portfolio for **Pradeepan Nagarasu**, a London-based software engineer 
 - Case studies with live product screenshots, public-record notes and press links
 - Public proof for YouTube, Instagram, Companies House and published coverage
 - Contact form with validation, direct email and copy-email
-- Downloadable CV PDF
+- Downloadable technical CV PDF
 - SEO metadata, Open Graph, Person/WebSite schema, sitemap and robots
 
 ## Tech stack

@@ -278,17 +278,121 @@
   }
 }
 
+.cv-page {
+  padding: 7.5rem 1rem 3rem;
+  background: #d9d6cf;
+}
+
+.cv-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+}
+
+.cv-toolbar .btn-ghost {
+  border-color: #222;
+  color: #111;
+}
+
+.cv-sheet {
+  width: min(210mm, 100%);
+  margin: 0 auto 1.25rem;
+  padding: 16mm 16mm 14mm;
+  background: #fff;
+  color: #111;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10.5px;
+  line-height: 1.35;
+}
+
+.cv-header h1 {
+  margin: 0;
+  font-size: 20px;
+  letter-spacing: 0.02em;
+}
+
+.cv-header p {
+  margin: 2px 0 0;
+  font-size: 10.5px;
+}
+
+.cv-section {
+  margin-top: 11px;
+}
+
+.cv-section h2 {
+  margin: 0 0 5px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid #222;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+}
+
+.cv-section p,
+.cv-role p,
+.cv-sheet li {
+  margin: 0;
+}
+
+.cv-role {
+  margin-top: 7px;
+}
+
+.cv-role h3 {
+  margin: 0;
+  font-size: 10.5px;
+}
+
+.cv-summary {
+  font-style: italic;
+}
+
+.cv-sheet ul {
+  margin: 2px 0 0;
+  padding-left: 16px;
+}
+
+.cv-sheet li {
+  margin: 1px 0;
+}
+
 @media print {
+  @page {
+    size: A4;
+    margin: 12mm 14mm;
+  }
+
   header,
   footer,
   .skip-link,
-  .no-print {
+  .no-print,
+  .cv-toolbar {
     display: none !important;
   }
 
   body {
     background: white;
     color: black;
+  }
+
+  .cv-page {
+    padding: 0;
+    background: white;
+  }
+
+  .cv-sheet {
+    width: auto;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    page-break-after: always;
+  }
+
+  .cv-sheet:last-child {
+    page-break-after: auto;
   }
 
   .panel {
