@@ -2,7 +2,15 @@ import type { Metadata } from "next";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import PrintButton from "@/components/PrintButton";
-import { certifications, education, experience, itSupport, volunteering } from "@/lib/content";
+import {
+  certifications,
+  education,
+  experience,
+  itSupport,
+  publicProof,
+  recognition,
+  volunteering,
+} from "@/lib/content";
 import { projects } from "@/lib/projects";
 import { site } from "@/lib/site";
 
@@ -25,9 +33,12 @@ export default function CvPage() {
           </p>
           <p className="mt-6 max-w-3xl lede">
             Software engineering, applied AI, cloud delivery and hands-on IT support across Windows,
-            Linux and iOS. Use print to save a PDF.
+            Linux and iOS.
           </p>
-          <div className="mt-6">
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a href={site.links.cvPdf} className="btn btn-primary no-print" download>
+              Download CV PDF
+            </a>
             <PrintButton />
           </div>
 
@@ -96,6 +107,28 @@ export default function CvPage() {
                   {item.title}, {item.place}
                   {item.result ? ` — ${item.result}` : ""}
                   {item.period ? ` · ${item.period}` : ""}
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className="mt-12">
+            <h2 className="text-2xl font-semibold">Public channels</h2>
+            <ul className="mt-4 space-y-2 text-[var(--muted)]">
+              {publicProof.map((item) => (
+                <li key={item.label}>
+                  {item.label}: {item.value}
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className="mt-12">
+            <h2 className="text-2xl font-semibold">Press</h2>
+            <ul className="mt-4 space-y-2 text-[var(--muted)]">
+              {recognition.map((item) => (
+                <li key={item.href}>
+                  {item.outlet}: {item.title} ({item.date})
                 </li>
               ))}
             </ul>

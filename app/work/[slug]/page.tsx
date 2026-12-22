@@ -6,7 +6,7 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import Workflow from "@/components/Workflow";
 import { getProject, projects } from "@/lib/projects";
-import { webloomClients } from "@/lib/content";
+import { publicRecord, webloomClients } from "@/lib/content";
 
 type PageProps = {
   params: { slug: string };
@@ -203,6 +203,17 @@ export default function ProjectPage({ params }: PageProps) {
               ))}
             </ul>
           </section>
+
+          {project.slug === "voxydocs" ? (
+            <section className="mt-10">
+              <h2 className="text-2xl font-semibold">Public record</h2>
+              <ul className="mt-4 space-y-2 text-[var(--muted)]">
+                {publicRecord.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
 
           {project.notes?.length ? (
             <section className="panel mt-10 p-6">

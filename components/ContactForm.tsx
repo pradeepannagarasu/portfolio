@@ -76,9 +76,14 @@ const ContactForm = () => {
           className="w-full rounded-xl border border-[var(--line)] bg-[var(--bg)] px-4 py-3"
         />
       </div>
-      <button type="submit" className="btn btn-primary" disabled={status === "loading"}>
-        {status === "loading" ? "Opening email…" : "Send message"}
-      </button>
+      <div className="flex flex-wrap gap-3">
+        <button type="submit" className="btn btn-primary" disabled={status === "loading"}>
+          {status === "loading" ? "Opening email…" : "Send message"}
+        </button>
+        <a className="btn btn-ghost" href={`mailto:${site.email}`}>
+          Email directly
+        </a>
+      </div>
       {status === "error" ? <p className="text-sm text-[var(--danger)]">{error}</p> : null}
       {status === "success" ? (
         <p className="text-sm text-[var(--lime)]">

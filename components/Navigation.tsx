@@ -65,7 +65,11 @@ const Navigation = () => {
         </button>
       </div>
       {open ? (
-        <nav id="mobile-nav" className="wrap flex min-h-[calc(100vh-72px)] flex-col gap-5 pb-8 xl:hidden" aria-label="Mobile">
+        <nav
+          id="mobile-nav"
+          className="wrap flex min-h-[calc(100vh-72px)] flex-col gap-5 bg-[var(--bg)] pb-8 xl:hidden"
+          aria-label="Mobile"
+        >
           {navItems.map((item) => (
             <Link
               key={item.href}

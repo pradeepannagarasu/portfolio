@@ -94,9 +94,14 @@ export const projects: Project[] = [
     stack: ["React", "Vite", "TypeScript", "Supabase", "PostgreSQL", "Cloudflare", "OpenAI APIs"],
     links: [
       { label: "voxydocs.com", href: "https://voxydocs.com" },
+      { label: "Validation page", href: "https://voxydocs.com/validation" },
       {
         label: "BusinessCloud feature",
         href: "https://businesscloud.co.uk/news/founder-takes-great-care-in-building-digital-health-wallet/",
+      },
+      {
+        label: "Health Tech Digital feature",
+        href: "https://healthtechdigital.com/bringing-critical-care-information-closer-to-the-point-of-care/",
       },
     ],
     image: "/work/voxydocs-home.png",
@@ -114,7 +119,9 @@ export const projects: Project[] = [
       ],
     },
     notes: [
-      "BusinessCloud reported an eight-week Peaches Healthcare pilot involving 21 service users. That figure is press-reported, not independently audited here.",
+      "VoxyDocs validation page and Health Tech Digital both describe an eight-week Peaches Healthcare pilot covering 21 service users, followed by continued paid use.",
+      "Health Tech Digital reported UK patent application GB2619008.2, filed in August 2026. This portfolio records that filing as an application.",
+      "BusinessCloud reported that VoxyDocs won the European public vote in the Founders Live 2026 Pitch Video Challenge. The current public Founders Live leaderboard displays no vote totals, so this portfolio cites the BusinessCloud report for that result.",
       "The public homepage screenshot is the live marketing site. It is not a clinical record.",
     ],
   },
@@ -358,6 +365,7 @@ export const projects: Project[] = [
     stack: ["AI-assisted drafting", "Content production tools"],
     links: [{ label: "YouTube", href: "https://www.youtube.com/@iampradeepan" }],
     notes: [
+      "The public YouTube channel @iampradeepan currently lists 45.8K subscribers and 171 videos. Those figures describe the public channel, not an automated publishing system.",
       "No source repository for this workflow was available in the portfolio repo. Tool-level claims stay limited until those files are reviewed.",
     ],
   },

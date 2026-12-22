@@ -12,9 +12,10 @@ Personal portfolio for **Pradeepan Nagarasu**, a London-based software engineer 
 
 ## Site structure
 
-- `/` — homepage with about, stack, work, lab, experience, volunteering, education and contact
+- `/` — homepage with public coverage, work, about, IT support, stack, lab, experience, volunteering, education and contact
 - `/work/[slug]/` — case studies for VoxyDocs, VoxyNotes, ReliefRelay, Webloom, YouTube workflows and blog publishing
-- `/cv/` — public professional CV with print/save PDF
+- `/cv/` — public professional CV with a downloadable PDF and print option
+- `/Pradeepan-Nagarasu-CV.pdf` — downloadable CV
 - `/writing/` — upcoming engineering notes
 - `/architecture/` — retained route that points to writing
 
@@ -23,8 +24,10 @@ Personal portfolio for **Pradeepan Nagarasu**, a London-based software engineer 
 - Editorial dark interface with restrained lime accent
 - Founder portrait and engineering ecosystem diagram
 - Interactive stack filters, lab workflows and engineering stages
-- Case studies with live product screenshots and accuracy notes
-- Contact form with validation that opens email
+- Case studies with live product screenshots, public-record notes and press links
+- Public proof for YouTube, Instagram, Companies House and published coverage
+- Contact form with validation, direct email and copy-email
+- Downloadable CV PDF
 - SEO metadata, Open Graph, Person/WebSite schema, sitemap and robots
 
 ## Tech stack
@@ -62,7 +65,7 @@ Cloudflare Pages:
 
 ## Accuracy
 
-The site uses the December 2026 technical CV and live product pages as source material. It avoids unverified employment, fabricated articles, NHS adoption claims and inflated automation language. Conflicting project-count figures are not published as a single number.
+The site uses the December 2026 technical CV, live product pages, Companies House, Instagram, YouTube, BusinessCloud and Health Tech Digital as source material. Press-only figures stay labelled as reported. It avoids unverified employment, fabricated articles, NHS adoption claims and inflated automation language. Conflicting project-count figures are not published as a single number.
 
 ## License
 

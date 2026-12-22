@@ -28,6 +28,12 @@ const Footer = () => {
             HackerNoon
             <ExternalLink size={13} aria-hidden="true" />
           </a>
+          <a href={site.links.youtube} target="_blank" rel="noopener noreferrer">
+            YouTube
+          </a>
+          <a href={site.links.instagram} target="_blank" rel="noopener noreferrer">
+            Instagram
+          </a>
           <Link href="/writing">Writing</Link>
           <Link href="/cv">CV</Link>
         </div>

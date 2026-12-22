@@ -7,6 +7,7 @@ import ProjectCard from "@/components/ProjectCard";
 import StackExplorer from "@/components/StackExplorer";
 import EngineeringWorkflow from "@/components/EngineeringWorkflow";
 import ContactForm from "@/components/ContactForm";
+import CopyEmail from "@/components/CopyEmail";
 import LabExplorer from "@/components/LabExplorer";
 import Workflow from "@/components/Workflow";
 import WritingJournal from "@/components/WritingJournal";
@@ -18,6 +19,8 @@ import {
   education,
   experience,
   itSupport,
+  publicProof,
+  recognition,
   volunteering,
   webloomClients,
 } from "@/lib/content";
@@ -49,6 +52,8 @@ const schema = {
         site.links.voxydocs,
         site.links.webloom,
         site.links.hackernoon,
+        site.links.youtube,
+        site.links.instagram,
       ],
     },
     {
@@ -87,26 +92,30 @@ export default function Home() {
                 <a href="#work" className="btn btn-primary">
                   View selected work
                 </a>
-                <Link href="/cv" className="btn btn-ghost">
-                  Curriculum vitae
-                </Link>
+                <a href={site.links.cvPdf} className="btn btn-ghost" download>
+                  Download CV
+                </a>
                 <a href="#contact" className="btn btn-ghost">
                   Contact
                 </a>
               </div>
-              <dl className="mt-10 grid max-w-xl grid-cols-2 gap-6 border-t border-[var(--line)] pt-6 sm:grid-cols-3">
-                <div>
-                  <dt className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">Based in</dt>
-                  <dd className="mt-1 text-sm">{site.location}</dd>
-                </div>
-                <div>
-                  <dt className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">Study</dt>
-                  <dd className="mt-1 text-sm">MSc Cloud Computing, Distinction</dd>
-                </div>
-                <div>
-                  <dt className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">Product</dt>
-                  <dd className="mt-1 text-sm">Founder, VoxyDocs</dd>
-                </div>
+              <dl className="mt-10 grid max-w-2xl grid-cols-2 gap-6 border-t border-[var(--line)] pt-6 sm:grid-cols-4">
+                {publicProof.map((item) => (
+                  <div key={item.label}>
+                    <dt className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">{item.label}</dt>
+                    <dd className="mt-1 text-sm">
+                      {item.href.startsWith("http") ? (
+                        <a href={item.href} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--lime)]">
+                          {item.value}
+                        </a>
+                      ) : (
+                        <a href={item.href} className="hover:text-[var(--lime)]">
+                          {item.value}
+                        </a>
+                      )}
+                    </dd>
+                  </div>
+                ))}
               </dl>
             </FadeIn>
             <FadeIn delay={0.08}>
@@ -131,93 +140,36 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="about" className="section">
-          <div className="wrap grid gap-12 lg:grid-cols-[0.85fr_1.15fr]">
-            <FadeIn>
-              <p className="kicker">About</p>
-              <h2 className="display mt-4 text-4xl sm:text-5xl">From computer science to products people rely on.</h2>
-              <div className="mt-6 space-y-5 lede">
-                <p>
-                  I studied Computer Science and Engineering, then Cloud Computing at the University of
-                  East London, graduating with Distinction. The useful part of that path was learning how
-                  to take a system from an idea to something that can be deployed, supported and improved.
-                </p>
-                <p>
-                  I now build software products, AI-assisted workflows and client websites. VoxyDocs is
-                  the clearest example: a live product shaped by a real care-setting access problem, then
-                  engineered around QR and NFC access, reviewable AI extraction and auditable sharing.
-                </p>
-                <p>
-                  Alongside that product work, I provide practical IT support and keep systems usable for
-                  the people who depend on them.
-                </p>
-              </div>
-            </FadeIn>
-            <FadeIn delay={0.06}>
-              <ol className="relative space-y-6 pl-8">
-                <span className="timeline-line" aria-hidden="true" />
-                {aboutTimeline.map((item) => (
-                  <li key={item.title} className="relative">
-                    <span className="absolute -left-[1.55rem] top-1.5 h-3 w-3 rounded-full bg-[var(--lime)]" />
-                    <p className="font-mono text-xs text-[var(--lime)]">{item.period}</p>
-                    <h3 className="mt-1 text-xl font-semibold">{item.title}</h3>
-                    <p className="mt-2 text-sm leading-6 text-[var(--muted)]">{item.text}</p>
-                  </li>
-                ))}
-              </ol>
-            </FadeIn>
-          </div>
-        </section>
-
-        <section id="stack" className="section bg-[var(--bg-elevated)]">
+        <section id="recognition" className="section bg-[var(--bg-elevated)]">
           <div className="wrap">
             <FadeIn>
-              <p className="kicker">Technical expertise</p>
-              <h2 className="display mt-4 text-4xl sm:text-5xl">The stack behind the work.</h2>
+              <p className="kicker">Public coverage</p>
+              <h2 className="display mt-4 text-4xl sm:text-5xl">Featured writing on the VoxyDocs work.</h2>
               <p className="lede mt-4 max-w-2xl">
-                Grouped by engineering and support discipline. Terraform remains a current learning
-                area. AWS appears here as Academy training.
+                BusinessCloud and Health Tech Digital published profiles of the Peaches Healthcare
+                pilot and the engineering behind VoxyDocs.
               </p>
             </FadeIn>
-            <div className="mt-10">
-              <StackExplorer />
-            </div>
-          </div>
-        </section>
-
-        <section id="support" className="section">
-          <div className="wrap">
-            <FadeIn>
-              <p className="kicker">IT support</p>
-              <h2 className="display mt-4 max-w-3xl text-4xl sm:text-5xl">{itSupport.title}</h2>
-              <p className="lede mt-5 max-w-2xl">{itSupport.intro}</p>
-            </FadeIn>
-            <div className="mt-10 grid gap-5 md:grid-cols-3">
-              {itSupport.environments.map((item, index) => (
-                <FadeIn key={item.name} delay={index * 0.05}>
-                  <article className="os-card">
-                    <p className="font-mono text-xs tracking-[0.18em] text-[var(--lime)]">
-                      {String(index + 1).padStart(2, "0")}
-                    </p>
-                    <h3 className="mt-4 text-2xl font-semibold">{item.name}</h3>
-                    <p className="lede mt-3 text-sm">{item.detail}</p>
-                  </article>
-                </FadeIn>
+            <div className="mt-10 grid gap-5 md:grid-cols-2">
+              {recognition.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="panel p-6 transition hover:border-[var(--lime)]"
+                >
+                  <p className="font-mono text-xs text-[var(--lime)]">{item.date}</p>
+                  <h3 className="mt-3 text-2xl font-semibold">{item.outlet}</h3>
+                  <p className="mt-2 text-sm text-[var(--muted)]">{item.title}</p>
+                  <p className="lede mt-4 text-sm">{item.detail}</p>
+                </a>
               ))}
             </div>
-            <FadeIn className="mt-8">
-              <ul className="grid gap-3 md:grid-cols-2">
-                {itSupport.practices.map((practice) => (
-                  <li key={practice} className="panel px-5 py-4 text-sm text-[var(--muted)]">
-                    {practice}
-                  </li>
-                ))}
-              </ul>
-            </FadeIn>
           </div>
         </section>
 
-        <section id="work" className="section bg-[var(--bg-elevated)]">
+        <section id="work" className="section">
           <div className="wrap">
             <FadeIn>
               <p className="kicker">Featured work</p>
@@ -268,6 +220,92 @@ export default function Home() {
                   <ProjectCard project={project} />
                 </FadeIn>
               ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="about" className="section bg-[var(--bg-elevated)]">
+          <div className="wrap grid gap-12 lg:grid-cols-[0.85fr_1.15fr]">
+            <FadeIn>
+              <p className="kicker">About</p>
+              <h2 className="display mt-4 text-4xl sm:text-5xl">From computer science to products people rely on.</h2>
+              <div className="mt-6 space-y-5 lede">
+                <p>
+                  I studied Computer Science and Engineering, then Cloud Computing at the University of
+                  East London, graduating with Distinction. The useful part of that path was learning how
+                  to take a system from an idea to something that can be deployed, supported and improved.
+                </p>
+                <p>
+                  I now build software products, AI-assisted workflows and client websites. VoxyDocs is
+                  the clearest example: a live product shaped by a real care-setting access problem, then
+                  engineered around QR and NFC access, reviewable AI extraction and auditable sharing.
+                </p>
+                <p>
+                  Alongside that product work, I provide practical IT support and keep systems usable for
+                  the people who depend on them.
+                </p>
+              </div>
+            </FadeIn>
+            <FadeIn delay={0.06}>
+              <ol className="relative space-y-6 pl-8">
+                <span className="timeline-line" aria-hidden="true" />
+                {aboutTimeline.map((item) => (
+                  <li key={item.title} className="relative">
+                    <span className="absolute -left-[1.55rem] top-1.5 h-3 w-3 rounded-full bg-[var(--lime)]" />
+                    <p className="font-mono text-xs text-[var(--lime)]">{item.period}</p>
+                    <h3 className="mt-1 text-xl font-semibold">{item.title}</h3>
+                    <p className="mt-2 text-sm leading-6 text-[var(--muted)]">{item.text}</p>
+                  </li>
+                ))}
+              </ol>
+            </FadeIn>
+          </div>
+        </section>
+
+        <section id="support" className="section">
+          <div className="wrap">
+            <FadeIn>
+              <p className="kicker">IT support</p>
+              <h2 className="display mt-4 max-w-3xl text-4xl sm:text-5xl">{itSupport.title}</h2>
+              <p className="lede mt-5 max-w-2xl">{itSupport.intro}</p>
+            </FadeIn>
+            <div className="mt-10 grid gap-5 md:grid-cols-3">
+              {itSupport.environments.map((item, index) => (
+                <FadeIn key={item.name} delay={index * 0.05}>
+                  <article className="os-card">
+                    <p className="font-mono text-xs tracking-[0.18em] text-[var(--lime)]">
+                      {String(index + 1).padStart(2, "0")}
+                    </p>
+                    <h3 className="mt-4 text-2xl font-semibold">{item.name}</h3>
+                    <p className="lede mt-3 text-sm">{item.detail}</p>
+                  </article>
+                </FadeIn>
+              ))}
+            </div>
+            <FadeIn className="mt-8">
+              <ul className="grid gap-3 md:grid-cols-2">
+                {itSupport.practices.map((practice) => (
+                  <li key={practice} className="panel px-5 py-4 text-sm text-[var(--muted)]">
+                    {practice}
+                  </li>
+                ))}
+              </ul>
+            </FadeIn>
+          </div>
+        </section>
+
+        <section id="stack" className="section bg-[var(--bg-elevated)]">
+          <div className="wrap">
+            <FadeIn>
+              <p className="kicker">Technical expertise</p>
+              <h2 className="display mt-4 text-4xl sm:text-5xl">The stack behind the work.</h2>
+              <p className="lede mt-4 max-w-2xl">
+                Grouped by engineering and support discipline. Terraform remains a current learning
+                area. AWS appears here as Academy training.
+              </p>
+            </FadeIn>
+            <div className="mt-10">
+              <StackExplorer />
             </div>
           </div>
         </section>
@@ -437,13 +475,13 @@ export default function Home() {
               <p className="lede mt-5 max-w-md">
                 Open to software engineering, applied AI, product delivery and IT support conversations.
               </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a className="btn btn-primary" href={`mailto:${site.email}`}>
+                  Email {site.email}
+                </a>
+                <CopyEmail />
+              </div>
               <div className="mt-8 space-y-3 text-[var(--muted)]">
-                <p>
-                  Email:{" "}
-                  <a className="text-[var(--lime)]" href={`mailto:${site.email}`}>
-                    {site.email}
-                  </a>
-                </p>
                 <p>
                   LinkedIn:{" "}
                   <a className="text-[var(--lime)]" href={site.links.linkedin} target="_blank" rel="noopener noreferrer">
@@ -454,6 +492,18 @@ export default function Home() {
                   GitHub:{" "}
                   <a className="text-[var(--lime)]" href={site.links.github} target="_blank" rel="noopener noreferrer">
                     github.com/pradeepannagarasu
+                  </a>
+                </p>
+                <p>
+                  YouTube:{" "}
+                  <a className="text-[var(--lime)]" href={site.links.youtube} target="_blank" rel="noopener noreferrer">
+                    youtube.com/@iampradeepan
+                  </a>
+                </p>
+                <p>
+                  Instagram:{" "}
+                  <a className="text-[var(--lime)]" href={site.links.instagram} target="_blank" rel="noopener noreferrer">
+                    instagram.com/iampradeepan_
                   </a>
                 </p>
                 <p>
@@ -475,8 +525,12 @@ export default function Home() {
                   </a>
                 </p>
                 <p>
+                  <a className="text-[var(--lime)]" href={site.links.cvPdf} download>
+                    Download CV PDF
+                  </a>
+                  {" · "}
                   <Link className="text-[var(--lime)]" href="/cv">
-                    View or print CV
+                    View CV
                   </Link>
                 </p>
               </div>

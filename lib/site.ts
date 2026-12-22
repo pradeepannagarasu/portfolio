@@ -21,7 +21,12 @@ export const site = {
     kooke: "https://kooke.co.uk",
     businesscloud:
       "https://businesscloud.co.uk/news/founder-takes-great-care-in-building-digital-health-wallet/",
+    healthtechdigital:
+      "https://healthtechdigital.com/bringing-critical-care-information-closer-to-the-point-of-care/",
+    voxydocsValidation: "https://voxydocs.com/validation",
     credly: "https://www.credly.com/badges/61ad3502-4898-40e6-9dd5-cf32a0d9d550",
+    companiesHouse: "https://find-and-update.company-information.service.gov.uk/company/16287519",
+    cvPdf: "/Pradeepan-Nagarasu-CV.pdf",
   },
 } as const;
 

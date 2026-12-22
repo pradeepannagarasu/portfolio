@@ -281,6 +281,7 @@
 @media print {
   header,
   footer,
+  .skip-link,
   .no-print {
     display: none !important;
   }
@@ -293,6 +294,18 @@
   .panel {
     border-color: #ddd;
     background: white;
+  }
+
+  .lede,
+  .text-\[var\(--muted\)\],
+  p,
+  li {
+    color: #222 !important;
+  }
+
+  .kicker,
+  .text-\[var\(--lime\)\] {
+    color: #333 !important;
   }
 
   a {

@@ -365,6 +365,40 @@ export const labItems = [
   },
 ] as const;
 
+export const publicProof = [
+  { label: "YouTube", value: "45.8K subscribers", href: "https://www.youtube.com/@iampradeepan" },
+  { label: "Instagram", value: "50K followers", href: "https://www.instagram.com/iampradeepan_/" },
+  { label: "Press", value: "BusinessCloud and Health Tech Digital", href: "/#recognition" },
+  { label: "Company", value: "GEN2Z LTD · 16287519", href: "https://find-and-update.company-information.service.gov.uk/company/16287519" },
+] as const;
+
+export const recognition = [
+  {
+    outlet: "BusinessCloud",
+    title: "Founder takes great care in building digital health wallet",
+    date: "21 December 2026",
+    href: "https://businesscloud.co.uk/news/founder-takes-great-care-in-building-digital-health-wallet/",
+    detail:
+      "Profile of the VoxyDocs build, the Peaches Healthcare pilot, and the Founders Live 2026 European public vote.",
+  },
+  {
+    outlet: "Health Tech Digital",
+    title: "Bringing critical care information closer to the point of care",
+    date: "2 December 2026",
+    href: "https://healthtechdigital.com/bringing-critical-care-information-closer-to-the-point-of-care/",
+    detail:
+      "Coverage of the Peaches Healthcare pilot, QR and NFC access, human-reviewed extraction, and UK patent application GB2619008.2.",
+  },
+] as const;
+
+export const publicRecord = [
+  "Companies House lists GEN2Z LTD as an active private limited company, number 16287519, incorporated on 3 March 2025.",
+  "The VoxyDocs validation page records a Peaches Healthcare pilot with 21 service users, live from July 2026 and completed in September 2026, plus a personal-capacity clinical review by Dr Mary Priyadharshini Samuel.",
+  "Health Tech Digital reported that Peaches Healthcare continued using VoxyDocs on a paid basis after the pilot.",
+  "BusinessCloud reported a paying customer rate of £3.50 per service user per month, an Imperial College Health Partners assessment of 6/9 innovation readiness and 6/9 market readiness, and a Founders Live 2026 European public-vote win. Those figures and the vote result are press-reported.",
+  "Health Tech Digital reported UK patent application GB2619008.2, filed in August 2026. This portfolio records that filing as an application.",
+] as const;
+
 export const webloomClients = [
   { name: "Kooké", href: "https://kooke.co.uk", note: "Queensway café website" },
   { name: "Cham Kampung Boy", href: "https://cham-kampung-boy.pages.dev/", note: "Restaurant website" },
